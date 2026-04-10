@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSphere — Event Organizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">EVENT<span>SPHERE</span></div>
+      <nav>
+        <a href="#layanan">Layanan</a>
+        <a href="#daftar">Daftar</a>
+        <a href="#item-section">Katalog</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <button class="btn-header" onclick="document.getElementById('daftar').scrollIntoView({behavior:'smooth'})">Daftar Sekarang</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-bg-text">EVENT</div>
+      <div class="hero-content">
+        <p class="hero-sub">✦ Organizer Terpercaya #1 di Indonesia</p>
+        <h1>Wujudkan Event<br /><em>Impian Anda</em></h1>
+        <p class="hero-desc">Dari pernikahan mewah hingga konferensi korporat — kami hadir untuk setiap momen berharga Anda dengan sentuhan profesional.</p>
+        <div class="hero-cta">
+          <button onclick="document.getElementById('daftar').scrollIntoView({behavior:'smooth'})">Mulai Sekarang</button>
+          <button class="btn-ghost" onclick="document.getElementById('layanan').scrollIntoView({behavior:'smooth'})">Lihat Layanan ↓</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>500+</span><p>Event Sukses</p></div>
+        <div class="stat"><span>12K+</span><p>Peserta Puas</p></div>
+        <div class="stat"><span>8+</span><p>Tahun Pengalaman</p></div>
+      </div>
+    </section>
+
+    <!-- LAYANAN SECTION (Flexbox Cards - min 3 kartu) -->
+    <section id="layanan">
+      <div class="section-label">✦ APA YANG KAMI TAWARKAN</div>
+      <h2 class="section-title">Layanan <em>Unggulan</em></h2>
+      <div class="cards-flex">
+
+        <div class="card">
+          <div class="card-icon">🎪</div>
+          <h3>Event Korporat</h3>
+          <p>Seminar, workshop, product launch, team building — dirancang untuk meningkatkan citra dan produktivitas perusahaan Anda.</p>
+          <div class="card-price">Mulai <strong>Rp 15.000.000</strong></div>
+          <a href="#daftar" class="card-btn">Pesan Sekarang</a>
+        </div>
+
+        <div class="card card-featured">
+          <div class="card-badge">TERPOPULER</div>
+          <div class="card-icon">💍</div>
+          <h3>Pernikahan Mewah</h3>
+          <p>Hari spesial Anda layak mendapat yang terbaik. Dekorasi premium, katering bintang lima, dan koordinasi sempurna dari awal hingga akhir.</p>
+          <div class="card-price">Mulai <strong>Rp 50.000.000</strong></div>
+          <a href="#daftar" class="card-btn">Pesan Sekarang</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎵</div>
+          <h3>Konser & Festival</h3>
+          <p>Pengelolaan panggung, sound system, keamanan, dan logistik penonton untuk konser dan festival musik skala besar.</p>
+          <div class="card-price">Mulai <strong>Rp 30.000.000</strong></div>
+          <a href="#daftar" class="card-btn">Pesan Sekarang</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3>Wisuda & Graduation</h3>
+          <p>Momen kelulusan yang tak terlupakan. Venue elegan, dokumentasi profesional, dan suvenir berkualitas tinggi.</p>
+          <div class="card-price">Mulai <strong>Rp 10.000.000</strong></div>
+          <a href="#daftar" class="card-btn">Pesan Sekarang</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FORM PENDAFTARAN PESERTA -->
+    <section id="daftar" class="form-section">
+      <div class="form-wrapper">
+        <div class="form-info">
+          <div class="section-label light">✦ DAFTARKAN DIRI ANDA</div>
+          <h2>Pendaftaran<br /><em>Peserta Acara</em></h2>
+          <p>Isi formulir di samping untuk mendaftar sebagai peserta acara kami. Tim kami akan menghubungi Anda dalam 1×24 jam.</p>
+          <ul class="form-perks">
+            <li>✓ Konfirmasi instan via email</li>
+            <li>✓ Tiket digital eksklusif</li>
+            <li>✓ Akses lounge VIP (paket premium)</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="regForm" novalidate>
+
+            <div class="form-group">
+              <label for="nama">Nama Lengkap <span>*</span></label>
+              <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" />
+              <span class="error-msg" id="err-nama"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Alamat Email <span>*</span></label>
+              <input type="email" id="email" name="email" placeholder="contoh@email.com" />
+              <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password <span>*</span></label>
+              <input type="password" id="password" name="password" placeholder="Min. 8 karakter" />
+              <span class="error-msg" id="err-password"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telepon">Nomor Telepon / Harga Tiket <span>*</span></label>
+              <input type="number" id="telepon" name="telepon" placeholder="Contoh: 628123456789 atau 500000" />
+              <span class="error-msg" id="err-telepon"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="jenis">Jenis Acara <span>*</span></label>
+              <select id="jenis" name="jenis">
+                <option value="">-- Pilih Jenis Acara --</option>
+                <option value="korporat">Event Korporat</option>
+                <option value="pernikahan">Pernikahan Mewah</option>
+                <option value="konser">Konser & Festival</option>
+                <option value="wisuda">Wisuda & Graduation</option>
+              </select>
+              <span class="error-msg" id="err-jenis"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Paket Tambahan</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="paket" value="vip" /> Akses VIP Lounge
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="paket" value="foto" /> Paket Foto Profesional
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="paket" value="transport" /> Layanan Antar-Jemput
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Gender <span>*</span></label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="pria" required /> Pria
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="wanita" /> Wanita
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="lainnya" /> Lainnya
+                </label>
+              </div>
+              <span class="error-msg" id="err-gender"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Daftar Sekarang →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG ITEM DINAMIS (DOM) -->
+    <section id="item-section">
+      <h2 class="section-title">Katalog <em>Produk & Layanan</em></h2>
+
+      <div class="item-form-add">
+        <input type="text" id="item-nama" placeholder="Nama Produk/Layanan" />
+        <input type="text" id="item-kat" placeholder="Kategori" />
+        <input type="number" id="item-harga" placeholder="Harga (Rp)" />
+        <button onclick="tambahItem()">+ Tambah Item</button>
+      </div>
+      <span class="error-msg" id="err-item" style="margin-bottom:1rem;display:block;text-align:center;"></span>
+
+      <div id="item-list" class="item-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="kontak">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">EVENT<span>SPHERE</span></div>
+        <p>Organizer profesional yang mengubah setiap momen menjadi kenangan abadi.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <a href="#layanan">Layanan</a>
+        <a href="#daftar">Pendaftaran</a>
+        <a href="#item-section">Katalog</a>
+      </div>
+      <div class="footer-links">
+        <h4>Kontak</h4>
+        <a href="mailto:hello@eventsphere.id">hello@eventsphere.id</a>
+        <a href="tel:+6281234567890">+62 812-3456-7890</a>
+        <p>Jl. Bahagia By Pass No. 88, Medan</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EventSphere. </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
